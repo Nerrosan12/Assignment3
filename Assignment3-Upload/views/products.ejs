@@ -1,0 +1,51 @@
+<h1>BMW M & Mercedes-AMG Inventory</h1>
+
+<h2>Add Vehicle</h2>
+
+<form action="/products/add" method="POST">
+    <select name="name" required>
+        <option>M2</option>
+        <option>M3 Competition</option>
+        <option>M4 Competition</option>
+        <option>M4 CS</option>
+        <option>M5</option>
+        <option>M8 Competition</option>
+        <option>X3 M Competition</option>
+        <option>X5 M Competition</option>
+        <option>C63 S AMG</option>
+        <option>E63 S AMG</option>
+        <option>GT63 S AMG</option>
+        <option>GLC63 S AMG</option>
+        <option>GLE63 S AMG</option>
+    </select>
+
+    <select name="brand" required>
+        <option>BMW M</option>
+        <option>Mercedes-AMG</option>
+    </select>
+
+    <input name="price" type="number" placeholder="Price (CAD)" required>
+    <input name="horsepower" type="number" placeholder="Horsepower" required>
+
+    <button type="submit">Add Vehicle</button>
+</form>
+
+<h2>Vehicle Inventory</h2>
+
+<% products.forEach(function(product) { %>
+
+    <form action="/products/edit/<%= product._id %>" method="POST">
+        <input name="name" value="<%= product.name %>" required>
+        <input name="brand" value="<%= product.brand %>" required>
+        <input name="price" type="number" value="<%= product.price %>" required>
+        <input name="horsepower" type="number" value="<%= product.horsepower %>" required>
+        <button type="submit">Update</button>
+    </form>
+
+    <form action="/products/delete/<%= product._id %>" method="POST">
+        <button type="submit">Delete</button>
+    </form>
+
+    <hr>
+
+<% }); %>
